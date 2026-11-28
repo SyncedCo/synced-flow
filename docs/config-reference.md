@@ -24,7 +24,7 @@ export default defineConfig({
 | `scan` | `string[]` | Source directories scanned for complete class tokens. |
 | `safelist` | `string[]` | Class tokens to always generate for dynamic class cases. |
 | `out` | `string` | Generated CSS output path. |
-| `includeCore` | `boolean` | Include reset/base/layout/component CSS in generated output. |
+| `includeCore` | `boolean` | Include the full shipped Flow CSS (tokens, reset, base, layout, components, utilities) in generated output, so one file matches importing `styles.css`. |
 | `includeDefaults` | `boolean` | Include optional site/UI defaults when `includeCore` is true. |
 | `responsiveVariants` | `boolean` | Enable `sm:`, `md:`, `lg:`, `xl:` compatibility variants. |
 | `failOnUnsupported` | `boolean` | Fail when unsupported class tokens are detected. |

@@ -2620,9 +2620,13 @@ function buildComponentCss() {
 
   .sf-menu-popover,
   .sf-menu {
-    display: grid;
     gap: var(--sf-space-2xs);
     min-inline-size: var(--sf-menu-min, 12rem);
+  }
+
+  :where(.sf-menu-popover, .sf-menu):not([popover]),
+  :where(.sf-menu-popover, .sf-menu):popover-open {
+    display: grid;
   }
 
   .sf-menu :where(a, button),

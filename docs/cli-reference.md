@@ -22,7 +22,7 @@ Options:
 | `--scan <dir>` | Add source directories. |
 | `--out <file>` | Choose generated CSS output path. |
 | `--safelist <classes>` | Add always-generated classes. |
-| `--include-core` | Write a single CSS output that includes tokens, reset, base, layout, and components. |
+| `--include-core` | Write a single CSS output that includes the full shipped Flow CSS (tokens, reset, base, layout, components, utilities), matching `styles.css`. |
 | `--defaults` / `--no-defaults` | Include or exclude optional site/UI defaults during init. |
 | `--responsive-variants` | Enable migration support for `sm:`/`lg:` classes. |
 | `--no-scripts` | Do not update `package.json`. |

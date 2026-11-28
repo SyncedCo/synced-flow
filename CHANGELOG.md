@@ -1,5 +1,36 @@
 # Changelog
 
+## 0.6.0 - 2026-11-28
+
+- Fix closed `sf-menu-popover` popovers staying on screen. The menu's
+  `display: grid` rule came after the rule that hides closed popovers, so a
+  dismissed menu was closed but still drawn. Menus now only get
+  `display: grid` when they are open or are not popovers. `sf-popover`,
+  `sf-tooltip`, `sf-toast`, `sf-banner` and `sf-drawer` were checked and did
+  not have the problem; a test now guards the whole family.
+- Changed: `includeCore: true` (and `--include-core`) now writes the package's
+  own `tokens.css`, `reset.css`, `base.css`, `defaults.css` (with
+  `includeDefaults`), `layout.css`, `components.css` and `utilities.css` into
+  the one generated file, followed by your theme and scanned utilities. The
+  old built-in copy was out of date and left out about 180 classes, including
+  the base `sf-nav` and `sf-nav__link` rules (nav links showed the icon above
+  the label), menus, popovers, dialogs, tabs and alerts. The one file now
+  matches importing `@syncedco/flow/styles.css`. It is larger, and the old
+  copy's unprefixed hooks such as `--button-font-size` no longer apply; use
+  the `--sf-*` tokens or `theme` config instead.
+- Fix `theme.components.card.shadow` doing nothing: it now emits
+  `--sf-card-shadow`, which cards read, as well as the old `--card-shadow`.
+  The other component settings already used the right names.
+- Fix config `theme.colours` overriding the dark theme when
+  `data-sf-theme="dark"` or `.sf-theme-dark` is on `<html>`. Colours that
+  the dark theme (or your `darkColours`) also sets are now written to
+  `:root:where(:not(.sf-theme-dark, [data-sf-theme="dark"]))`, which keeps
+  `:root` specificity; other colours, such as a custom `brand`, stay on
+  `:root`. Generated CSS no longer resets `color-scheme` to light after the
+  shipped dark theme.
+- Fix `synced-flow lint` warning about `--sf-*` token overrides in the
+  generated output file when `out` is not named `synced-flow.generated.css`.
+
 ## 0.5.0 - 2026-09-25
 
 - Fix `border`, `border-t`, `border-2` and the other border width utilities
