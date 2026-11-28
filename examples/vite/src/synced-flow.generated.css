@@ -3,7 +3,6 @@
 @layer reset, tokens, base, app, layout, components, utilities, overrides;
 
 :root {
-    color-scheme: light;
     --font-sans: var(--sf-font-sans, ui-sans-serif, system-ui, sans-serif);
     --font-display: var(--sf-font-display, ui-serif, Georgia, serif);
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
@@ -170,34 +169,10 @@
     --font-sans: var(--sf-font-sans);
     --sf-font-display: Fraunces, Georgia, serif;
     --font-display: var(--sf-font-display);
-    --sf-colour-background: oklch(98.6% 0.006 80);
-    --color-background: var(--sf-colour-background);
-    --sf-colour-foreground: oklch(18% 0.026 250);
-    --color-foreground: var(--sf-colour-foreground);
-    --sf-colour-muted: oklch(45% 0.018 236);
-    --color-muted: var(--sf-colour-muted);
-    --sf-colour-surface: oklch(100% 0 0);
-    --color-surface: var(--sf-colour-surface);
-    --sf-colour-surface-alt: oklch(96.4% 0.011 80);
-    --color-surface-alt: var(--sf-colour-surface-alt);
     --sf-colour-surface-elevated: var(--sf-colour-surface-raised);
     --color-surface-elevated: var(--sf-colour-surface-elevated);
-    --sf-colour-border: oklch(18% 0.026 250 / 0.12);
-    --color-border: var(--sf-colour-border);
-    --sf-colour-primary: oklch(50% 0.16 40);
-    --color-primary: var(--sf-colour-primary);
-    --sf-colour-primary-hover: oklch(44% 0.14 40);
-    --color-primary-hover: var(--sf-colour-primary-hover);
-    --sf-colour-primary-foreground: oklch(100% 0 0);
-    --color-primary-foreground: var(--sf-colour-primary-foreground);
     --sf-colour-accent: oklch(70% 0.12 205);
     --color-accent: var(--sf-colour-accent);
-    --sf-colour-link: oklch(50% 0.16 40);
-    --color-link: var(--sf-colour-link);
-    --sf-colour-link-hover: oklch(44% 0.14 40);
-    --color-link-hover: var(--sf-colour-link-hover);
-    --sf-colour-ring: oklch(50% 0.16 40);
-    --color-ring: var(--sf-colour-ring);
     --sf-button-radius: 0.5rem;
     --button-radius: 0.5rem;
     --sf-button-block-size: 2.75rem;
@@ -209,6 +184,33 @@
     --sf-card-padding: var(--sf-space-m-l);
     --sf-input-radius: 0.5rem;
     --sf-input-block-size: 2.75rem;
+  }
+
+  :root:where(:not(.sf-theme-dark, [data-sf-theme="dark"])) {
+    --sf-colour-background: oklch(98.6% 0.006 80);
+    --color-background: var(--sf-colour-background);
+    --sf-colour-foreground: oklch(18% 0.026 250);
+    --color-foreground: var(--sf-colour-foreground);
+    --sf-colour-muted: oklch(45% 0.018 236);
+    --color-muted: var(--sf-colour-muted);
+    --sf-colour-surface: oklch(100% 0 0);
+    --color-surface: var(--sf-colour-surface);
+    --sf-colour-surface-alt: oklch(96.4% 0.011 80);
+    --color-surface-alt: var(--sf-colour-surface-alt);
+    --sf-colour-border: oklch(18% 0.026 250 / 0.12);
+    --color-border: var(--sf-colour-border);
+    --sf-colour-primary: oklch(50% 0.16 40);
+    --color-primary: var(--sf-colour-primary);
+    --sf-colour-primary-hover: oklch(44% 0.14 40);
+    --color-primary-hover: var(--sf-colour-primary-hover);
+    --sf-colour-primary-foreground: oklch(100% 0 0);
+    --color-primary-foreground: var(--sf-colour-primary-foreground);
+    --sf-colour-link: oklch(50% 0.16 40);
+    --color-link: var(--sf-colour-link);
+    --sf-colour-link-hover: oklch(44% 0.14 40);
+    --color-link-hover: var(--sf-colour-link-hover);
+    --sf-colour-ring: oklch(50% 0.16 40);
+    --color-ring: var(--sf-colour-ring);
   }
 
 @layer utilities {

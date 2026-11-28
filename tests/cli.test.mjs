@@ -429,7 +429,7 @@ test('init supports WordPress themes with enqueue-ready CSS output', () => {
   const builtCssOutput = readFileSync(join(cwd, 'assets/css/synced-flow.css'), 'utf8')
   assert.match(builtCssOutput, /html \{ font-size: 100%; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; \}/)
   assert.match(builtCssOutput, /--text-base: var\(--step-0\);/)
-  assert.match(builtCssOutput, /font-size: var\(--text-base\);/)
+  assert.match(builtCssOutput, /font-size: var\(--sf-text-base\);/)
   assert.match(builtCssOutput, /\.sf-skip-link/)
   assert.match(builtCssOutput, /:where\(\.sf-visually-hidden, \.sr-only\)/)
   assert.match(builtCssOutput, /\.sf-switch/)

@@ -163,3 +163,45 @@ test('WordPress includeCore CSS keeps the new native controls usable @chromium-o
   await expect(spinner).toBeVisible()
   await expect(spinner).toHaveCSS('animation-name', 'none')
 })
+
+for (const [label, path] of [['styles.css', '/components'], ['include-core build', '/components-wordpress']]) {
+  test(`closed menu popover is hidden after light dismiss (${label})`, async ({ page }) => {
+    await page.goto(path)
+    await page.evaluate(() => {
+      document.body.insertAdjacentHTML('beforeend', `
+        <button type="button" id="menu-trigger" popovertarget="regression-menu">Open menu</button>
+        <div class="sf-menu-popover" id="regression-menu" popover="auto"><button type="button">Rename</button></div>
+        <div class="sf-menu" id="regression-static-menu"><button type="button">Static</button></div>
+      `)
+    })
+    const menu = page.locator('#regression-menu')
+    await expect(menu).toHaveCSS('display', 'none')
+    await expect(page.locator('#regression-static-menu')).toHaveCSS('display', 'grid')
+
+    await page.locator('#menu-trigger').click()
+    await expect(menu).toHaveCSS('display', 'grid')
+
+    const viewport = page.viewportSize() ?? { width: 1280, height: 720 }
+    const box = await menu.boundingBox()
+    expect(box && box.x + box.width < viewport.width - 10 && box.y + box.height < viewport.height - 10).toBe(true)
+    await page.mouse.click(viewport.width - 5, viewport.height - 5)
+    expect(await menu.evaluate((element) => element.matches(':popover-open'))).toBe(false)
+    await expect(menu).toHaveCSS('display', 'none')
+    await expect(menu).toBeHidden()
+  })
+}
+
+test('include-core build keeps the shipped dark theme when set on html', async ({ page }) => {
+  await page.goto('/components-wordpress')
+  const read = () => page.evaluate(() => {
+    const style = getComputedStyle(document.documentElement)
+    return { scheme: style.colorScheme, background: style.getPropertyValue('--sf-colour-background').trim() }
+  })
+  await page.evaluate(() => document.documentElement.setAttribute('data-sf-theme', 'light'))
+  const light = await read()
+  await page.evaluate(() => document.documentElement.setAttribute('data-sf-theme', 'dark'))
+  const dark = await read()
+
+  expect(dark.scheme).toBe('dark')
+  expect(dark.background).not.toBe(light.background)
+})
