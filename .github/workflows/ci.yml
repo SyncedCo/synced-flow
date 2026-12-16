@@ -2,25 +2,39 @@ name: CI
 
 on:
   pull_request:
-  push:
-    branches:
-      - main
+  workflow_call:
+    outputs:
+      version:
+        description: New stable version to publish, or empty for ordinary changes
+        value: ${{ jobs.verify.outputs.version }}
 
 permissions:
   contents: read
 
 jobs:
   verify:
-    name: Verify package and Chromium
+    name: Verify package and browsers
+    outputs:
+      version: ${{ steps.release.outputs.version }}
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
         uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
 
       - name: Set up Node.js
         uses: actions/setup-node@v6
         with:
           node-version: '24'
+
+      - name: Check for a new version on main
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        id: release
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: node scripts/release-version.mjs
 
       - name: Enable pnpm
         run: corepack enable pnpm
@@ -43,8 +57,14 @@ jobs:
       - name: Verify package contents
         run: npm pack --dry-run
 
-      - name: Install Chromium
-        run: pnpm exec playwright install --with-deps chromium
+      - name: Run Chromium checks
+        if: steps.release.outputs.version == ''
+        run: |
+          pnpm exec playwright install --with-deps chromium
+          pnpm test:browser
 
-      - name: Run Chromium browser tests
-        run: pnpm test:browser
+      - name: Run release checks on Chromium, Firefox and WebKit
+        if: steps.release.outputs.version != ''
+        run: |
+          pnpm exec playwright install --with-deps chromium firefox webkit
+          pnpm test:browser:all
