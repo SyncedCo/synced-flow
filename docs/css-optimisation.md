@@ -1,6 +1,6 @@
 # CSS Optimisation Notes
 
-Current measurements from `pnpm build` on 2026-09-09.
+Current measurements from `pnpm build` on 2026-12-16.
 
 ## Developer Notes
 
@@ -38,9 +38,9 @@ Sizes are raw bytes and gzip bytes from `gzip -c`.
 | `base.css` | 3,477 B | 1,163 B | Base element styles. |
 | `defaults.css` | 506 B | 302 B | Optional site/UI defaults for raw links, lists, and controls. |
 | `layout.css` | 12,195 B | 2,820 B | Layout primitives such as container, stack, grid, app shell, sidebar, scroll snap, sticky, media object, and split. |
-| `components.css` | 62,874 B | 9,319 B | Component primitives including complete forms, app data controls, native overlays, website patterns, loading states, and technical presentation. |
+| `components.css` | 63,178 B | 9,383 B | Component primitives including complete forms, app data controls, native overlays, website patterns, loading states, and technical presentation. |
 | `utilities.css` | 7,550 B | 1,902 B | Static type, prose, content, positioning, motion, accessibility, link, list, colour, border, and shadow helpers. |
-| `styles.css` | 97,950 B | 15,776 B | Full core stylesheet with tokens, reset, base, layout, components, and utilities. |
+| `styles.css` | 98,254 B | 15,836 B | Full core stylesheet with tokens, reset, base, layout, components, and utilities. |
 
 Example generated project CSS with tokens plus one scanned `text-primary`
 utility measured 7,031 B raw and 1,943 B gzip.

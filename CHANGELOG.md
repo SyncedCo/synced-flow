@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.1 - 2026-12-16
+
+- Keep native row action menus beside their trigger when the page scrolls.
+  Menus can flip above the button near the bottom of the viewport. Explicit
+  anchor names still take precedence.
+- This is the first npm release with the 0.6.0 fixes below. The 0.6.0 tag
+  failed cross-browser checks before publication.
+
 ## 0.6.0 - 2026-11-28
 
 - Fix closed `sf-menu-popover` popovers staying on screen. The menu's

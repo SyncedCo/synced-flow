@@ -164,27 +164,63 @@ test('WordPress includeCore CSS keeps the new native controls usable @chromium-o
   await expect(spinner).toHaveCSS('animation-name', 'none')
 })
 
+async function expectMenuAtAnchor(menu, anchor) {
+  await expect(menu).toBeInViewport({ ratio: 1 })
+  const [box, target] = await Promise.all([menu.boundingBox(), anchor.boundingBox()])
+  expect(box.x).toBeCloseTo(target.x, 0)
+  const below = box.y - (target.y + target.height)
+  const above = target.y - (box.y + box.height)
+  expect(Math.min(Math.abs(above), Math.abs(below))).toBeLessThan(1)
+}
+
+test('row action menu uses its own trigger alongside a separate data-sf-anchor', async ({ page }) => {
+  await page.goto('/catalog/pattern/row-action-menu')
+  await page.evaluate(() => {
+    document.body.insertAdjacentHTML('afterbegin', `
+      <div style="margin: 4rem" data-sf-anchor>Other anchor</div>
+      <div class="sf-menu-popover" id="other-menu" popover>Other actions</div>
+    `)
+  })
+  const trigger = page.getByRole('button', { name: 'Open row actions' })
+  await trigger.click()
+  await expectMenuAtAnchor(page.locator('.sf-menu-popover:popover-open'), trigger)
+  await page.keyboard.press('Escape')
+
+  const other = page.locator('#other-menu')
+  await other.evaluate(menu => menu.showPopover())
+  await expectMenuAtAnchor(other, page.locator('[data-sf-anchor]'))
+})
+
+test('a named menu anchor overrides the native button', async ({ page }) => {
+  await page.goto('/catalog/pattern/row-action-menu')
+  await page.evaluate(() => {
+    document.body.insertAdjacentHTML('afterbegin', '<div data-sf-anchor style="--sf-anchor-name: --custom; margin: 4rem">Custom anchor</div>')
+    document.querySelector('.sf-menu-popover').style.setProperty('--sf-anchor-name', '--custom')
+  })
+  await page.getByRole('button', { name: 'Open row actions' }).click()
+  await expectMenuAtAnchor(page.locator('.sf-menu-popover'), page.locator('[data-sf-anchor]'))
+})
+
 for (const [label, path] of [['styles.css', '/components'], ['include-core build', '/components-wordpress']]) {
   test(`closed menu popover is hidden after light dismiss (${label})`, async ({ page }) => {
     await page.goto(path)
     await page.evaluate(() => {
       document.body.insertAdjacentHTML('beforeend', `
         <button type="button" id="menu-trigger" popovertarget="regression-menu">Open menu</button>
-        <div class="sf-menu-popover" id="regression-menu" popover="auto"><button type="button">Rename</button></div>
         <div class="sf-menu" id="regression-static-menu"><button type="button">Static</button></div>
+        <div class="sf-menu-popover" id="regression-menu" popover="auto"><button type="button">Rename</button></div>
       `)
     })
     const menu = page.locator('#regression-menu')
     await expect(menu).toHaveCSS('display', 'none')
     await expect(page.locator('#regression-static-menu')).toHaveCSS('display', 'grid')
 
-    await page.locator('#menu-trigger').click()
+    const trigger = page.locator('#menu-trigger')
+    await trigger.click()
     await expect(menu).toHaveCSS('display', 'grid')
+    await expectMenuAtAnchor(menu, trigger)
 
-    const viewport = page.viewportSize() ?? { width: 1280, height: 720 }
-    const box = await menu.boundingBox()
-    expect(box && box.x + box.width < viewport.width - 10 && box.y + box.height < viewport.height - 10).toBe(true)
-    await page.mouse.click(viewport.width - 5, viewport.height - 5)
+    await page.locator('#regression-static-menu button').click()
     expect(await menu.evaluate((element) => element.matches(':popover-open'))).toBe(false)
     await expect(menu).toHaveCSS('display', 'none')
     await expect(menu).toBeHidden()

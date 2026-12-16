@@ -2761,6 +2761,11 @@ function buildComponentCss() {
       position-area: block-end span-inline-end;
       position-try-fallbacks: flip-block, flip-inline;
     }
+
+    :where(:root:not(:has([data-sf-anchor]))) .sf-menu-popover,
+    :where([popovertarget]:not([data-sf-anchor])) + .sf-menu-popover {
+      position-anchor: var(--sf-anchor-name, auto);
+    }
   }
 
   .sf-disclosure,

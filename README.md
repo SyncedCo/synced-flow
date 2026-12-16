@@ -133,17 +133,17 @@ breakpoint-heavy patterns: fluid `clamp()` scales, CSS custom properties,
 logical sizing and spacing, cascade layers, OKLCH colour tokens,
 container-aware layout primitives, and `prefers-reduced-motion` handling.
 
-Current built CSS sizes from `pnpm build` on 2026-09-09:
+Current built CSS sizes from `pnpm build` on 2026-12-16:
 
 | File | Raw | Gzip | Purpose |
 | --- | ---: | ---: | --- |
-| `styles.css` | 98.0 KB | 15.7 KB | Full core stylesheet for simple setup. |
-| `tokens.css` | 12.0 KB | 2.5 KB | Design tokens only. |
+| `styles.css` | 98.3 KB | 15.8 KB | Full core stylesheet for simple setup. |
+| `tokens.css` | 12.0 KB | 2.6 KB | Design tokens only. |
 | `reset.css` | 0.7 KB | 0.4 KB | Reset layer only. |
-| `base.css` | 3.5 KB | 1.1 KB | Base element styles. |
+| `base.css` | 3.5 KB | 1.2 KB | Base element styles. |
 | `defaults.css` | 0.5 KB | 0.3 KB | Optional site/UI defaults for links, lists, and native controls. |
 | `layout.css` | 12.2 KB | 2.8 KB | Fluid layout, app shell, scroll, sticky, media, and split primitives. |
-| `components.css` | 62.9 KB | 9.3 KB | Button, form, native control, app data, overlay, website, accessibility, and presentation primitives. |
+| `components.css` | 63.2 KB | 9.4 KB | Button, form, native control, app data, overlay, website, accessibility, and presentation primitives. |
 | `utilities.css` | 7.5 KB | 1.9 KB | Static `sf-*` content, positioning, motion, and helper utilities. |
 
 CSS is not automatically tree-shaken like JavaScript in every environment. The

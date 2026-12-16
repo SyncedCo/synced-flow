@@ -177,6 +177,16 @@ script to call `showModal()` and `close()`.
 
 Use the Popover API for non-modal overlays.
 
+For row actions, put the `sf-menu-popover` immediately after its
+`popovertarget` button. This keeps the menu attached to its own button even
+when other elements use `data-sf-anchor`. In browsers with anchor positioning,
+the menu can flip above the button when space below is limited.
+
+To anchor a menu to a different element, add `data-sf-anchor` to that element
+and set the same `--sf-anchor-name` on it and the menu. Use a distinct name
+for each pair. A separate menu without an adjacent trigger can still use
+the default `--sf-anchor` provided by `data-sf-anchor`.
+
 ```html
 <button class="sf-button" popovertarget="site-menu">Menu</button>
 
