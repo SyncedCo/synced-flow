@@ -57,8 +57,10 @@ pnpm pack --dry-run
 
 Install all release browsers with
 `pnpm exec playwright install chromium firefox webkit` before running
-`pnpm test:browser:all`. Pull requests and `main` run Chromium in CI; version
-tags must pass Chromium, Firefox, and WebKit before npm publishing can start.
+`pnpm test:browser:all`. Pull requests and ordinary pushes to `main` run
+Chromium. Increasing the stable version in `package.json` on `main` triggers
+all three browsers, then automatic tagging and npm publication. Update
+`CHANGELOG.md` with the version bump. See [release readiness](docs/release-readiness.md#automatic-releases-from-main).
 
 ## Commercial Work
 

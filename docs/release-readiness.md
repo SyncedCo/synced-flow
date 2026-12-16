@@ -1,6 +1,6 @@
 # Release Readiness
 
-Use this checklist before tagging or publishing Synced Flow.
+Use this checklist before merging a version bump into `main`.
 
 ## Lean Package Checks
 
@@ -85,14 +85,32 @@ use shipped CSS and generated markup to cover native keyboard/form behaviour,
 focus, reduced motion, forced colours, dialogs, responsive overflow, IDs, and
 light/dark Axe checks.
 
-## npm Trusted Publishing
+## Automatic releases from main
 
-Pull requests and `main` use `.github/workflows/ci.yml` to run the freshness,
-static, unit, package dry-run, and Chromium gates. Publishing is handled by
-`.github/workflows/npm-publish.yml` when a `v*` tag is pushed. Its release gate
-checks that the tag matches `package.json` and runs the same checks with
-Chromium, Firefox, and WebKit. The publish job can start only after that gate
-passes and is the only job granted npm trusted-publishing identity permission.
+1. Increase the stable `major.minor.patch` version in the root `package.json`
+   and update the changelog in the same pull request. Run the checks above.
+2. Merge into `main`. The **Main CI and npm release** workflow compares the
+   version before and after the entire push. Unchanged versions run ordinary
+   CI with Chromium. Pull requests only run read-only checks.
+3. For a new version above both the previous version and npm's `latest`,
+   the workflow checks generated CSS, static analysis, unit tests, package
+   contents and Chromium, Firefox and WebKit. Only then does it create an
+   annotated `v<version>` tag at the tested commit and publish from that commit.
+   A direct push to `main` follows the same rules. Tag pushes and manual
+   dispatches do not start releases.
+
+Only the tag job can write repository contents. Only the publish job can
+request npm's trusted publishing identity. Main runs queue so a later push
+cannot cancel a pending release.
+
+If a run fails, check the tag and `npm view @syncedco/flow versions --json`
+first. Allow time for npm to process an accepted publication. For a transient
+failure, rerun the original main workflow. It can reuse a tag at the same
+commit and skips a version already published from that commit. A conflicting
+tag, rollback, prerelease or registry error stops the release. Never move a
+release tag. If the source needs a fix, merge it with a new version bump.
+
+## npm Trusted Publishing
 
 Configure npm package trusted publishing for `@syncedco/flow` with:
 
