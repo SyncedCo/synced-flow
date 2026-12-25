@@ -357,3 +357,11 @@ Run `pnpm check:generated` before a build or package lifecycle script when
 reviewing tracked CSS freshness. `test:browser` uses Chromium for the normal
 development gate; `test:browser:all` adds Firefox and WebKit for release
 readiness.
+
+<!-- project-links -->
+## [Synced Open Source](https://syncedco.com/open-source)
+
+Try the same three-step example with a fluid layout, a variable typeface and optional animation. Each tool works independently.
+
+[Synced Flow](https://syncedco.com/open-source#flow) · [Synced Sans](https://syncedco.com/open-source#sans) · [Synced Motion](https://syncedco.com/open-source#motion)
+<!-- /project-links -->
